@@ -4,6 +4,8 @@
 
 **Switching views:** every Admin Home tab has **Switch to old view**, and the old dashboard has **Switch to new view** at the top. [`/admin`](https://themultiverse.school/admin) opens whichever one you switched to last, in that browser.
 
+**Desks is optional.** Nothing changes unless you choose it: Admin Home still opens on Program. See [Desks tab](#desks-tab-optional) below.
+
 Admin Home splits the admin side by job. Each tab opens with what needs a decision, and every row has a button that takes you to the screen where you act on it.
 
 | Tab | Who it's for | What it answers |
@@ -12,6 +14,7 @@ Admin Home splits the admin side by job. Each tab opens with what needs a decisi
 | [Publishing](https://themultiverse.school/admin/home/publishing) | Admins | What's waiting for someone to approve, and where do I publish things? |
 | [Program](https://themultiverse.school/admin/home/program) | Admins | How is the school doing, and what needs doing this week? |
 | [Ops](https://themultiverse.school/admin/home/ops) | Admins | Answering the mail, and did that email go out? For now it holds the **Email inbox**, **Sent emails** and a link to the old dashboard. More ops cards move here later. |
+| [Desks](https://themultiverse.school/admin/home/desks) (optional) | Admins who want to try it | What's my turn today, and which one tool do I open for this job? |
 
 Numbers on these tabs come from the same place as the screen each button opens, so a count of 11 on Admin Home means 11 on the screen behind it. If one section can't load, that card says "Couldn't load …" and the rest of the page still works. Reload, and if it persists, tell the dev team.
 
@@ -186,6 +189,25 @@ What's *not* here: emails sent before March 19, 2026, and anything someone sent 
 
 ---
 
+## Desks tab (optional)
+
+**Where**: [`/admin/home/desks`](https://themultiverse.school/admin/home/desks), or **Try Desks** at the top of the Program tab.
+
+Desks is another way into the same admin screens. You don't have to use it, and it changes nothing for anyone who doesn't. Program, Ops, Every screen and the old dashboard all stay as they are.
+
+Instead of a list of screens, Desks has one desk per job, each holding the screens that job needs:
+- **People & mail** (find one person and see what they paid for, their enrollment, classes, scholarship and emails)
+- **Mutual aid**, **Federation**, **Growth**, **Schedule & tracks**, **Numbers**, **Experiments**, **Systems**
+- **Classroom**, **Safety & moderation**, **Community & publishing**
+
+The top of the tab is **the Board**: the school drawn as a building, with **Your turn**, at most three cards a day of the next thing worth doing. Each card has Do it, Later and Show me. **Needs you** lists what's waiting, and **Show for** filters it by person. The full guide is `docs/BOARD_GUIDE.md` in the school repo.
+
+**Make Desks your home page:** on the Desks tab, click **Make Desks my home**. From then on [`/admin`](https://themultiverse.school/admin) and [`/admin/home`](https://themultiverse.school/admin/home) open Desks, in that browser.
+
+**Go back:** on the Desks tab, click **Make Program my home again**. Admin Home opens on Program as before. **Switch to old view** still works from every tab, Desks included.
+
+---
+
 ## How do I…
 
 | I want to… | Go to |
@@ -208,3 +230,5 @@ What's *not* here: emails sent before March 19, 2026, and anything someone sent 
 | Get to FF admin | Program tab → Every screen → Founding Federation |
 | Get to any other admin page | Program tab → Every screen |
 | Go back to the old dashboard | Switch to old view, on any tab |
+| Try Desks | Program tab → Try Desks |
+| Make Desks open first, or stop it | Desks tab → Make Desks my home / Make Program my home again |
