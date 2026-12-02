@@ -31,6 +31,26 @@ When a student enters Campus, they see a 2D map and walk around as a pixel avata
 
 ![Campus Go To menu — My Desk, Projects, Meetups](screenshots/campus-goto-menu.jpg)
 
+### New students see less than you do
+
+Campus opens up one **key** at a time. A brand-new student starts with a quiet screen: no Go To menu, no map, no Backpack, and only their own class chat rooms. Residents hand them keys as they go:
+
+| Key | Who gives it | Opens |
+|---|---|---|
+| Byte's Backpack | Byte, with the first item they're handed | The Backpack (inventory) |
+| Chat Room Keyring | Byte (*Where Do I Talk?*, or straight away for a student with no reachable class room), or Ori | The rest of their chat rooms, Recordings, their chat profile |
+| Ori's Hand-Drawn Map | Ori (*Lay of the Land*) | Minimap, full map (M), Go To |
+| Problem Board Pass | A class host in their call, or Ori's *Go Say Hello* | The Problem Board |
+| Dorm Key | *Your Door* | My Desk, My Room, My Neighborhood, Housing |
+
+Meeting Emma Goldman opens Meetups, the Calendar and the Radio; Buck the Bounty Board; Luna Book Club; chorus Connections; hive Projects. After Byte's setup, Ori walks up to every new student and offers to talk.
+
+What this means for you:
+- **Staff hold every key**, so your campus never looks like a new student's. When you walk someone through campus, don't send them to a menu they may not have yet. Send them to Byte or Ori.
+- **Community Matrix room invites wait for the Keyring.** For a student with a campus profile, invites to the Founding Federation, Job Search, Learn to Code and other community rooms stay queued until they hold the Chat Room Keyring, then go out on their own. Class rooms are never held. Element-only students (no campus profile) aren't affected. "I never got invited to the FF room" from a new campus student usually means they haven't met Ori yet.
+- When this shipped, everyone who was already playing got every key plus a Founding Resident Pin, and every other Matrix account holder got the Chat Room Keyring so their rooms stayed put.
+- There's no Student Center any more. Both Hub buildings are retired. The Welcome quest now sends students to the Cat Cafe to meet Luna and Ada.
+
 ### Proximity Video Chat
 Walk near another person and video/audio automatically starts. Screen sharing, live captions, and recording are built in. Walk away and it disconnects. This is how informal conversations happen.
 
@@ -63,7 +83,16 @@ Campus has its own currency (gems & sparks), a store, inventory, item trading, e
 Students get dorm desks to decorate. There are dorm elections, houses, project gardens, plants, and an aquarium.
 
 ### Pets
-Students can adopt and care for pets, befriend wild animals, visit the Model Sanctuary, and fill out a bestiary.
+Students can adopt and care for pets, befriend wild animals, visit the Model Sanctuary, and fill out a bestiary. A pet opens as a menu from the 🐾 Pet button (there's no P hotkey any more). Baba Yaga never feeds pets herself, staff included: food is earned in her three-question quiz on a paper the student brought that day.
+
+### Chat names and badges
+Chat shows the name a person chose (never an email, Matrix id or surname) and badges: **TA** for agents, **Admin** / **Faculty** / **lizthe.dev** for staff, **Mentor** for anyone given the Mentor's Lantern. You give and take back the Mentor badge from [Member introductions](OPERATIONS_GUIDE.md#member-introductions).
+
+### Encryption recovery keys
+For chat accounts campus created, campus holds an encrypted recovery key so a student's history follows them to a new browser. **Take my own key** (encryption bar, or a room's menu) moves them to a key campus never sees. If a student who took their own key has lost it, nobody can recover their encrypted history.
+
+### Honors and the Bazaar plaza
+Statues, plaques and the Built-By monument around campus honor the people whose payments built the school, under names they chose, plus legends Liz picks. No amounts appear anywhere public. Manage them on [Campus honors](https://themultiverse.school/admin/honors). The Bazaar plaza, south of the core, has 64 stalls; each student can link one Multiverse Bazaar project to one stall.
 
 ### Games & Activities
 Tower Defense, the Backrooms, the Zeppelin, movie theaters, DJ sessions, sailing, book club, CTF capture-the-flag challenges, and research fishing (for academic papers).
@@ -102,7 +131,9 @@ Full visual editor at [`/editor`](https://campus.themultiverse.school/editor) (a
 
 ### Moderation
 
-- Mute/unmute students
+- **Turn mic off**: in a call, from the person menu (right-click or … on their tile, or the sidebar's moderation menu). Same as them muting themselves; they can turn it back on.
+- **Take away mic** / **Give mic back**: also in the person menu, with a confirm. Locks their mic for the rest of that call, across rejoins. They see "A moderator took your mic in this call."
+- Stored mutes (outside a call) default to 60 minutes and always expire
 - Read moderation audit logs
 - Handle reports
 

@@ -145,12 +145,12 @@ To change either list, ask the dev team. They live in the `program_class_lists` 
 **Create a class** is at the bottom.
 
 **Every screen**: a button for every admin page, in these groups:
-- Money
+- **Money**: Financials, Costs, Churn, Prospects, **Introductions**, Path sales, **Campus honors**
 - Programs & schedule
 - Classes & curriculum
-- Students
-- **Email**: Email inbox, Sent emails, Inbox review queue, Email CRM, Newsletter
-- Founding Federation (FF admin home, progress, funnels and the member home)
+- **Students**: includes **Behaviour flows** next to Learner journeys
+- **Email**: **Outbox**, Email inbox, Sent emails, Inbox review queue, Email CRM, Newsletter
+- **Founding Federation**: FF admin home, FF progress, FF & quest journeys, **FF join links and email**, FF funnels, **Agent problems** and **Agent problems analytics**, **Say Your Number (practice)**, the member home and the public page
 - Mutual aid
 - Community
 - Reports & experiments
@@ -158,6 +158,36 @@ To change either list, ask the dev team. They live in the `program_class_lists` 
 - Help & reference (this handbook, the old dashboard, docs)
 
 If a page you used to reach from the old dashboard isn't here, tell the dev team. A check fails whenever an admin page has no button here, so it's a bug.
+
+### New screens in Every screen
+
+| Screen | Where | What it's for |
+|---|---|---|
+| **Outbox** | Email | Email any group of students. See [Outbox](#outbox) below. |
+| **Introductions** | Money | Two-person member intros, staff notes on new members, and the Mentor badge. See [Member introductions](OPERATIONS_GUIDE.md#member-introductions). |
+| **Campus honors** | Money | The statues, plaques and Built-By monument on campus. Staff only: it shows lifetime dollars and real names, which appear nowhere public. Turn thank-you notes on or off, resend a note, change a public name, hide an honor, create a legend, and enter historical payments from before the Stripe records. |
+| **Behaviour flows** | Students | What people do next, and what led there, over 30, 90 or 365 days, plus a funnel builder. Read only. |
+| **FF join links and email** | Founding Federation | The FF join links, emailing an FF cohort, and who's connected. From Winter 2027 each quarter's joiners are one seasonal group with its own Matrix room, and you can email a group from here. |
+| **Agent problems** | Founding Federation | Agents as Clients: client problems a nightly job drafts from class exercises, waiting for a person. Approve, edit, reject, retire, or ask for a redraft with a note. Bulk approve and reject work on drafts only. Admins see every class; teachers see their own curricula. |
+| **Agent problems analytics** | Founding Federation | How those problems are doing: contracts taken, turned in, abandoned, and agent call-ins. |
+| **Say Your Number (practice)** | Founding Federation | Counts and statuses for the Say Your Number practice. It never shows what a student said or any number they entered. |
+
+---
+
+## Outbox
+
+**Where**: [`/admin/outbox`](https://themultiverse.school/admin/outbox), from **Every screen → Email**. Admins only. It's its own page, separate from the Email inbox, so nothing here changes how the inbox works.
+
+**Sent**: every email in the emails log, one row per mailing, with how many went out and to how many people. Click one to read the copy that went out and see who got it; click a person to read their copy. Staff alerts and tests are hidden unless you tick **Show staff alerts and tests**. Sign-in, reset and verification emails never show their body.
+
+**Write an email** has three steps:
+1. **Who gets it.** Tick as many groups as you like. Someone in two groups gets one email. The groups: every student ever, paying now (membership or path pass), used to pay but not now, a membership tier (Standup, Membership, Video), a path, or a class.
+2. **This email counts as.** Pick its unsubscribe category. Class and path picks default to Class Announcements, anything wider to Promotional. People who turned that category off don't get it, and the unsubscribe link at the bottom turns it off. The page shows how many people will get it, a sample, and a CSV of the whole list.
+3. **The email.** Subject and a plain-text message (blank line for a new paragraph, `# Heading`, `- list item`, `**bold**`, `[link text](https://…)`). Use **Preview** and **Send me a test** before **Send**.
+
+Never mailed, whatever groups you pick: no address; deleted, banned or expelled; opted out of the category; on SendGrid's suppression list; or already sent an Outbox email with this **exact subject**. That last rule means a send that stopped part way (a deploy, say) can be started again and only reaches the rest. It also means **a second email needs a different subject**, or nobody who got the first will get it.
+
+**Every student ever is a lot of people.** Check the count before you press Send.
 
 ---
 
@@ -226,6 +256,10 @@ The top of the tab is **the Board**: the school drawn as a building, with **Your
 | Create a class | Program tab → Upcoming classes → Create a class |
 | Answer the mail | Ops tab → Email inbox. [How](EMAIL_INBOX.md) |
 | Check whether an email went out, and who got it | Ops tab → Sent emails |
+| Email a class, a path, a tier, or everyone | Every screen → Email → [Outbox](#outbox) |
+| Introduce two members, or give someone the Mentor badge | Every screen → Money → Introductions |
+| Approve Agents as Clients problems | Every screen → Founding Federation → Agent problems |
+| Fix a name on a campus statue or plaque | Every screen → Money → Campus honors |
 | See everything we sent one student | Ops tab → Sent emails → type their address |
 | Get to FF admin | Program tab → Every screen → Founding Federation |
 | Get to any other admin page | Program tab → Every screen |
