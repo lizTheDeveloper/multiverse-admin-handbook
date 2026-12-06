@@ -331,7 +331,7 @@ For everyone else, there is no working button yet. (The **Custom Tuition Links**
 
 When a form fails to save, we keep a copy.
 
-1. Open [Form submission recovery](https://themultiverse.school/admin/form-fallback). (It is not on the dashboard. Bookmark it.)
+1. Open [Form submission recovery](https://themultiverse.school/admin/form-fallback). (It's under Admin Home → Every screen → Ops → **Form fallback**.)
 2. Find their email in the list. The **Form** column says which form.
 3. Reply to the student: tell them we have it and what happens next. If they need to fill it in again, send them the link.
 4. Click **Resolve** on that row.
@@ -352,6 +352,20 @@ If the list says **"No unresolved form submissions"**, their form saved fine. Lo
 **Reply F:**
 
 > Hi [name], the recordings are in your class materials here: [link]. Log in with [email] and scroll to [session]. See you in the Multiverse~
+
+---
+
+## Feedback link
+
+*"The feedback link says it has expired."*
+
+Since December 2026 the class feedback links in our emails carry a signature, so nobody can open someone else's form by changing the numbers in the address. Older emails have links without one. Those keep working until **December 31, 2026**. After that, an old link shows **"This feedback link has expired"** with a log-in button.
+
+That's fine: once they log in with the email they enrolled with, the same form opens. If it still won't open, they're logged in as a different account. See [Two emails](#two-emails-two-accounts).
+
+**Reply G:**
+
+> Hi [name], that's an older link. Log in with [email] using the button on that page and the feedback form will open. Thank you for taking the time to tell us how it went. See you in the Multiverse~
 
 ---
 

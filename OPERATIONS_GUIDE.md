@@ -145,6 +145,8 @@ When you approve and grant a scholarship:
 3. They get a track pass if their pathway can be determined from the application
 4. A welcome email goes out
 
+**Expelled applicants.** If any account at the applicant's email address is expelled, their card shows a red **Expelled account** warning, and the grant confirmation says so too. You can still grant, but a grant to an expelled address enrolls them in **no** classes, even ones you ticked. The admin notes record which classes were skipped, and the approval email lists none. Whether an expelled applicant should get a scholarship at all is still Liz's call, so ask her before granting one.
+
 ### Other actions
 
 - **Send payment link** — for reduced-rate scholarships (student pays something)

@@ -101,7 +101,7 @@ Two mailboxes are monitored. That is the whole list.
 | Re-send the welcome email | No button yet. Send them the class link, then ask in the Teachers room. [How](inbox-playbook.md#paid-but-no-class) |
 | Enroll or unenroll by hand | [Manual Enrollment](https://themultiverse.school/admin/enroll_student) / student page → **Unenroll**. [How](inbox-playbook.md#add-someone-to-a-class) |
 | Scholarships | [Scholarship Queue](https://themultiverse.school/admin/scholarships). [How](inbox-playbook.md#scholarships) |
-| Form submissions that failed to save | [Form submission recovery](https://themultiverse.school/admin/form-fallback) (not on the dashboard — bookmark it). [How](inbox-playbook.md#a-form-didnt-go-through) |
+| Form submissions that failed to save | [Form submission recovery](https://themultiverse.school/admin/form-fallback) (Admin Home → Every screen → Ops → **Form fallback**, or the **People & mail** desk). [How](inbox-playbook.md#a-form-didnt-go-through) |
 | Two accounts for one human | [Merge Duplicates](https://themultiverse.school/admin/students/merge) — preview only; Liz merges. [How](inbox-playbook.md#two-emails-two-accounts) |
 | Deletion request | Liz handles it. [How](inbox-playbook.md#delete-an-account) |
 | Mutual aid queue | [Unmet Needs](https://themultiverse.school/admin/unmet-needs) |
@@ -150,7 +150,7 @@ Enrollment mail lands in spam often enough that "check your junk folder" is a re
 
 One answer: **`https://themultiverse.school/classroom/<class_id>`**
 
-That link is permanent. It never changes. Get the class id from the class page URL (`/classes/204` → `204`). It also records attendance when they go through during a live session.
+That link is permanent. It never changes. Get the class id from the class page URL (`/classes/204` → `204`). It also records attendance when they go through during a live session. Only a real click counts: when Matrix or another chat app previews the link, or a mail scanner checks it, nothing is recorded.
 
 They already have it — it's in the registration email, the weekly digest, and calendar invites. So "can you send me the link" is usually "I can't find the email."
 

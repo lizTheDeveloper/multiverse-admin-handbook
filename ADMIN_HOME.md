@@ -149,7 +149,7 @@ To change either list, ask the dev team. They live in the `program_class_lists` 
 - Programs & schedule
 - Classes & curriculum
 - Students
-- **Email**: Email inbox, Sent emails, Inbox review queue, Email CRM, Newsletter
+- **Email**: Outbox, Email inbox, Sent emails, Inbox review queue, Email CRM, Newsletter
 - Founding Federation (FF admin home, progress, funnels and the member home)
 - Mutual aid
 - Community
@@ -187,6 +187,26 @@ Every email the site and its jobs send is recorded, back to March 19, 2026. This
 
 What's *not* here: emails sent before March 19, 2026, and anything someone sent by hand from Gmail or SendGrid.
 
+### Outbox: email a whole group
+
+**Where**: [`/admin/outbox`](https://themultiverse.school/admin/outbox), from **Every screen → Email** or the **People & mail** desk. It isn't on the Ops tab.
+
+Outbox has two halves:
+- **Sent**: the same record as Sent emails, grouped into mailings. Staff alerts and tests are hidden unless you tick **Show staff alerts and tests**. Click a mailing to see who got it, and download the list as a CSV.
+- **Write an email**: write once to any mix of groups. Tick as many as you like, and someone in two groups gets one email:
+  - **The whole school**: every student ever, paying now (membership or path pass), or used to pay and doesn't now
+  - **Membership tier** (paying now): Standup, Membership or Video
+  - **Path**: people who picked it or bought a path pass
+  - **Class**: everyone enrolled who hasn't withdrawn
+
+Then choose what the email **counts as** for unsubscribing. A class or path defaults to Class Announcements, and anything wider defaults to Promotional. People who turned that kind of email off don't get it, and the unsubscribe link at the bottom turns it off for them.
+
+Write in plain text. A blank line starts a new paragraph, and `{first_name}` or `{name}` fills in each person's name. Use **Preview** and **Send me a test** before you send. Replies come back to your own address.
+
+**Who is left out, whatever groups you pick:** no email address; deleted, banned or expelled; opted out of the category you chose; SendGrid won't deliver to them; or they already got an Outbox email with this exact subject.
+
+**Sending.** The send button shows how many people will get it. If that number changes before you press it, nothing goes out and the page asks you to check again. Only one send per subject can run at a time. If a send stops partway (a deploy can do that), send it again with the same subject, and it only goes to the people who didn't get it yet.
+
 ---
 
 ## Desks tab (optional)
@@ -200,7 +220,20 @@ Instead of a list of screens, Desks has one desk per job, each holding the scree
 - **Mutual aid**, **Federation**, **Growth**, **Schedule & tracks**, **Numbers**, **Experiments**, **Systems**
 - **Classroom**, **Safety & moderation**, **Community & publishing**
 
-The top of the tab is **the Board**: the school drawn as a building, with **Your turn**, at most three cards a day of the next thing worth doing. Each card has Do it, Later and Show me. **Needs you** lists what's waiting, and **Show for** filters it by person. The full guide is `docs/BOARD_GUIDE.md` in the school repo.
+The top of the tab is **the Board**: the school drawn as a little building, with students walking through it from the Front Gate to the Exit. It's meant to be quiet. Most of the time you see the building and **one card** asking for you.
+
+- **The top bar**: this month's money against last month, where we are in the sprint, and the goal gauge. On the right, the **bell** (everything else waiting on you) and the **trophy** (today's report).
+- **The card**: one at a time, spoken by the Campus advisor who owns that kind of work. **Do it** opens the screen where you fix it, **Later** puts it away until tomorrow, and **Show me** (when the advisor has one) gives a short tour of the room it's about. When nothing is waiting, it says so and offers **One more?**
+- **Rooms and figures**: click a room for its numbers and lists. Hover a crowd for its count, and click it for **Who's here**.
+- **Today's report**: the first time you open the Board each day, a card of wins since Monday slides in. **Nice** closes it, and the trophy brings it back.
+
+Below the Board:
+- **Show for**: chips for Everyone, Angela & Ivy, Neek, Spencer, Liz and Teachers. Pick yourself and the card, bell and lists show only what's yours.
+- **Your turn**: the same card as on the Board, from a hand of at most three a day, with **Done**, **Not now** and **Not useful**. Answering it here or on the Board counts the same.
+- **This week**: each queue that's waiting, as its own bar. Anything older than two weeks is under **Backlog**.
+- **The desks**: one card per desk, with the screens inside it.
+
+The Board never shows a student's name except in **Who's here** and **Follow one**, which load only when you click them. Any count of people under five reads "a few", and it never shows what someone wrote to crisis or mutual aid. That's on purpose. The full staff guide is [`docs/BOARD_GUIDE.md`](https://github.com/lizTheDeveloper/themultiverse.school/blob/production/docs/BOARD_GUIDE.md) in the school repo.
 
 **Make Desks your home page:** on the Desks tab, click **Make Desks my home**. From then on [`/admin`](https://themultiverse.school/admin) and [`/admin/home`](https://themultiverse.school/admin/home) open Desks, in that browser.
 
@@ -226,6 +259,7 @@ The top of the tab is **the Board**: the school drawn as a building, with **Your
 | Create a class | Program tab → Upcoming classes → Create a class |
 | Answer the mail | Ops tab → Email inbox. [How](EMAIL_INBOX.md) |
 | Check whether an email went out, and who got it | Ops tab → Sent emails |
+| Email a whole class, path or tier | Every screen → Email → [Outbox](#outbox-email-a-whole-group) |
 | See everything we sent one student | Ops tab → Sent emails → type their address |
 | Get to FF admin | Program tab → Every screen → Founding Federation |
 | Get to any other admin page | Program tab → Every screen |
