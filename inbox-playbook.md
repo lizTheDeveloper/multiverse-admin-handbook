@@ -49,7 +49,8 @@ You'll do this for almost every email.
 1. Open the [Admin Dashboard](https://themultiverse.school/admin/dashboard) → **Admin** tab → **Student List**.
    Or go straight to [themultiverse.school/student_list](https://themultiverse.school/student_list).
 2. Type their name or email into **Search by name or email…** and click **Search**.
-3. In the **ID** column, click the small **CRM** link. This is their student page.
+3. Click their name (or the small **CRM** link in the **ID** column). Their student page opens in a panel beside the list.
+   The list keeps your search, so the next student is one click away. **×** closes the panel.
 
 **If you can't find them:**
 

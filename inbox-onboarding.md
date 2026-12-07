@@ -92,7 +92,7 @@ Two mailboxes are monitored. That is the whole list.
 | What you need | Where |
 |---|---|
 | Answer the mail | [Email inbox](https://themultiverse.school/admin/email). [How](EMAIL_INBOX.md) |
-| Everything about one student | [Student List](https://themultiverse.school/student_list) → search → **CRM** link. [How](inbox-playbook.md#find-a-student) |
+| Everything about one student | [Student List](https://themultiverse.school/student_list) → search → click their name; their page opens beside the list. [How](inbox-playbook.md#find-a-student) |
 | Their notes | Their student page → **Admin Notes** |
 | Did enrollment complete | [Enrollment Status](https://themultiverse.school/admin/enrollment-status). [How](inbox-playbook.md#paid-but-no-class) |
 | Resend a receipt | Their student page → **Purchases** → **Resend Receipt**. [How](inbox-playbook.md#resend-a-receipt) |

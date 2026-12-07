@@ -27,6 +27,18 @@ Type a name or email in the search box — it searches both fields, case-insensi
 
 Results are paginated at 50 per page.
 
+### Opening a student
+
+Click a student's name, or the **CRM** link next to their ID. Their student page
+(the CRM) opens in a panel on the right, and the list stays where it was: same
+filter, same search, same scroll. Click the next student to switch; **×** closes
+the panel. The address bar changes to `/student_list?student=<id>`, so you can
+copy it to send someone straight to that student, and Back goes to the student
+you had open before.
+
+Old links to `/admin/student/<id>/crm` (emails, Matrix alerts, other admin pages)
+still work. They open the student list with that student's panel open.
+
 ### Editing a student
 
 Click into a student and you can edit these fields inline — changes save immediately:
