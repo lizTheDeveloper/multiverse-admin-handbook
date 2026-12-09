@@ -254,7 +254,7 @@ These three terms refer to different layers of the same structure:
 
 Students get curriculum access through tracks in two ways:
 
-1. **Track subscription** ($250/mo) — grants access to all classes and curriculum in one track for the subscription period
+1. **Track subscription** ($250/mo) — grants the track's recordings, curriculum and tools for the subscription period. **Not** a seat in live classes (see below)
 2. **Track pass** — a time-limited grant (from scholarship, admin, or Stripe) stored in `student_track_passes`
 
 There's also a **completed-material entitlement** — if a student attends every session of a class, they get permanent access to that class's curriculum forever, even if they cancel their subscription.
@@ -271,6 +271,19 @@ When a student tries to access curriculum, the system checks in this order:
 7. Track pass → access if the pass covers the track this curriculum belongs to
 8. Enrollment fallback → access if enrolled in any class with matching curriculum
 
+### Live-class seats through a membership
+
+Curriculum access (above) and a seat in a live class are two different things. A member can enroll in a live class through their membership only if **both** of these hold:
+
+1. **They pay at the $500/mo tier, by what they actually pay.** The tier labels don't count: pay-what-you-can puts "sustainer" on accounts paying $10/month. The check reads their membership payments, turned into a monthly rate. Lifetime supporters, staff, and anyone who bought that particular class are exempt.
+2. **Every session falls inside a period they've already paid for.** A membership paid through November 30 doesn't cover a class that runs into December, even if it will auto-renew.
+
+The class page, the dashboard and `/classroom/<id>` all use the same check, so a student who hits it sees why:
+- *"Live classes are part of the $500 membership tier. Your membership includes recordings, curriculum and tools, but not a seat in live classes. To join this one, buy the class from its page."*
+- *"Your membership is paid through [date]. This class runs until [date]. Renew your membership to cover those dates, or buy this class, to enroll."*
+
+These are the rule working, not a bug. If staff want to give that person a seat anyway, that's a comp: [Manual Enrollment](#manual-enrollment).
+
 ### What admins need to know
 
 - **Track passes are the mechanism behind $250/mo subscriptions.** When someone subscribes, they get a track pass.
@@ -279,16 +292,42 @@ When a student tries to access curriculum, the system checks in this order:
 
 ### Founding Federation (FF)
 
-The Founding Federation is the school's intensive drop-in program. After a shared orientation week, students choose between two parallel tracks:
+The Founding Federation is the school's intensive drop-in program. After a shared Week 0, students are on one of two parallel tracks:
 
 - **Go to Market (GTM)** — daily standup focused on launching, business, and getting to revenue
 - **Make and Do Hour** — daily session focused on building, creating, and learning the craft
 
-Students are guided to one track based on their goals (8 archetypes map to one track or the other). Both run Mon–Thu as daily drop-ins.
+Both run Mon–Thu as daily drop-ins.
+
+- **Week 0 is one class for everyone**: Spencer first, a short break, then Neek. Nobody picks a track that week; the FF home shows no Pick or Switch buttons.
+- **Teachers place each student on a track** before Week 1 and tell them which. From the first day of Week 1, students can pick or switch on their [FF home](https://themultiverse.school/founding-federation/home). Which Room and the archetypes (8 of them map to one track or the other) help them choose.
+- **Who gets the FF invite**: paid support tiers, path passes, researchers and paused members. A scholarship alone, or a single class purchase, can use the FF page but isn't sent the invite.
+- **Seasonal groups**: from Winter 2027, everyone who joins FF in a quarter is one group (Founding Federation: Winter 2027, Spring 2027, …). The invite job records each joiner in their quarter's group, makes that quarter's Matrix room in the Founding Federation space, and invites them. Email a group from [FF join links and email](https://themultiverse.school/admin/ff-home/messages).
 
 **Scholarship attendance gates** check participation in these sessions. The system uses env vars `SCHOLARSHIP_JOB_SEARCH_CLASS_IDS` (for Go to Market) and `SCHOLARSHIP_LEARN_TO_CODE_CLASS_IDS` (for Make and Do Hour) to know which class IDs to track.
 
 The FF admin page at [`/admin/drop-in-programs`](https://themultiverse.school/admin/drop-in-programs) manages the daily schedule, anchor Monday structure, and per-day curriculum.
+
+---
+
+## Member Introductions
+
+**Where**: [`/admin/prospects/introductions`](https://themultiverse.school/admin/prospects/introductions), from **Every screen → Money → Introductions** or the Prospects page.
+
+Three tabs:
+- **Intros to send**: two-person intros, with the Matrix text and the email already written. **Send intro** makes a private Matrix room with both people, posts the Matrix text, then sends one email to both from aethrix@, so replies land in the inbox. Sent intros show how the follow-up went: **they talked**, **one replied**, **quiet so far** or **email only**.
+- **Who's new**: staff notes on new members with a lot to give. These are never sent to anyone.
+- **What people said**: what members posted in the Founding Federation and Job Search rooms about their own work, and what their own résumé or portfolio says. Each line names its source and links to it.
+
+Chorus, the introducer agent, proposes intros from that material on weekdays (at most 10 waiting at once, 5 new a day), and checks in on every sent intro on day 4 and day 10. **Nothing it proposes goes out until someone presses Send.** Read each one before you do.
+
+The rules it follows (Liz, 2026-11-16), which you follow too when you write or edit one:
+- What someone posts in the FF room about their own project counts as told on purpose. Sharing a link is not claiming it as theirs.
+- Never use anything touching health, disability, legal matters, housing, money trouble, layoffs or scholarships. Never say someone is looking for work unless they posted it themselves.
+- Never propose staff, or anyone who closed their door on campus or asked not to be introduced.
+- If someone says "don't intro me", press **Don't introduce** on their card. They won't be proposed again.
+
+**Mentor badge.** Each person card has **Give Mentor badge**. It gives them campus's Mentor's Lantern: they show a **Mentor** badge in chat and on campus the next time they enter a campus room. The button then reads **Take back Mentor badge**. Who gets it is your judgment; scholarship and payment status play no part. Erased, expelled or banned members are refused.
 
 ---
 
@@ -297,6 +336,10 @@ The FF admin page at [`/admin/drop-in-programs`](https://themultiverse.school/ad
 **Where**: [`/admin/create_class`](https://themultiverse.school/admin/create_class) (from the Teachers tab → "Create Class")
 
 Both faculty and admins can create classes. Faculty only see their own previous classes for reposting; admins see all.
+
+### More than one teacher
+
+A class can credit co-teachers: the class page byline, the Instructors section and the `/classes` listing name everyone. The main teacher is still the one payouts follow. There's no field for co-teachers on the class form yet, so ask the dev team to add them.
 
 ### Repost from existing
 
@@ -443,6 +486,8 @@ The job monitor tracks every background job in the system — the enrollment pip
 |---|---|
 | Find a student | [`/student_list`](https://themultiverse.school/student_list) → search by name or email |
 | Check if someone is enrolled | [Student list](https://themultiverse.school/student_list) → click student → view enrollments |
+| Email a class, a path or everyone | [Outbox](ADMIN_HOME.md#outbox) |
+| Send an intro between two members | [Member Introductions](#member-introductions) |
 | Enroll someone for free | [`/admin/enroll_student`](https://themultiverse.school/admin/enroll_student) → enter email + class |
 | Grant a scholarship | [`/admin/scholarships`](https://themultiverse.school/admin/scholarships) → find application → grant |
 | Check why enrollment failed | [`/admin/enrollment-status`](https://themultiverse.school/admin/enrollment-status) → look at failing phases |

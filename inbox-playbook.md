@@ -15,6 +15,7 @@ New to the inbox? Read [Inbox Onboarding](inbox-onboarding.md) first. It explain
 | "I can't log in" · "The login link didn't come" | [Can't log in](#cant-log-in) |
 | "How do I join class?" · "Send me the link" · "The link doesn't work" | [Class link](#class-link) |
 | "Can you resend my receipt?" · "I need an invoice" | [Resend a receipt](#resend-a-receipt) |
+| "My membership should cover this class but it won't let me enroll" | [Membership won't enroll me](#membership-wont-enroll-me) |
 | "Can you add me to the class?" (no payment, staff approved it) | [Add someone to a class](#add-someone-to-a-class) |
 | "Please take me out of the class" | [Remove someone from a class](#remove-someone-from-a-class) |
 | "I want a scholarship" · "What happened with my application?" | [Scholarships](#scholarships) |
@@ -227,6 +228,29 @@ If the purchase says **(no receipt available)**, post in the Teachers room.
 **Reply E:**
 
 > Hi [name], I've just re-sent your receipt for [class] to [email]. It comes from aethrix@themultiverse.school, so check spam if you don't see it in a few minutes. See you in the Multiverse~
+
+---
+
+## Membership won't enroll me
+
+*"I'm a member, why can't I sign up for this class?"*
+
+A membership gets someone a seat in a live class only if they pay at the $500/mo tier (by what they actually pay, not the tier name) **and** every session falls inside a period they've already paid for. Ask what the class page or their dashboard says:
+
+| The page says | Means | Do this |
+|---|---|---|
+| "Live classes are part of the $500 membership tier…" | They pay less than $500/mo. Their membership covers recordings, curriculum and tools, not live seats | Send **Reply G**. They can buy the class from its page |
+| "Your membership is paid through [date]. This class runs until [date]…" | The class runs past what they've paid for. Auto-renew doesn't count until the payment lands | Send **Reply H**. They can enroll after the renewal goes through, or buy the class |
+
+Neither is a bug, so don't post it to the engineers. If staff decide to give them a seat anyway, that's a comp: [Add someone to a class](#add-someone-to-a-class). More detail: [Live-class seats through a membership](OPERATIONS_GUIDE.md#live-class-seats-through-a-membership).
+
+**Reply G:**
+
+> Hi [name], your membership covers the recordings, curriculum and tools, and live classes are part of the $500/month tier. To join [class name] live, you can buy just that class from its page: [class link]. See you in the Multiverse~
+
+**Reply H:**
+
+> Hi [name], your membership is paid through [date], and [class name] runs until [date]. Once your next payment goes through you'll be able to enroll from the class page, or you can buy the class on its own now: [class link]. See you in the Multiverse~
 
 ---
 
