@@ -39,6 +39,28 @@ Each tab has its own link, for example `/admin/email#journey-student-123` or
 mode. The panel links to that student's settings on **Unsubscribes**, and nothing is turned off
 until you do it there.
 
+## What goes out without a person
+
+Some kinds of email can be answered automatically, but only once staff have shown the drafts
+are good, and only when the inbox mode is **Live**. In Practice or Drafts, nothing goes out on
+its own.
+
+- **How a kind earns it.** Every night, a kind of email (questions, schedule, class access) is
+  switched to automatic after 20 approvals in 28 days, with 9 in 10 sent as drafted and none
+  rejected. If fewer than 8 in 10 go out as drafted, or anyone chooses **Don't send this reply**
+  on one, that kind goes back to waiting for a person at the next nightly check.
+- **Never automatic**, whatever the numbers say: billing, refunds, account changes,
+  scholarships, resource requests, buying, "stop emailing me", and crisis.
+- **Spot checks.** About 1 in 5 automatic replies waits in **Needs you** instead, marked
+  "Sampled for a check: this would have gone automatically." Read it, then send it or don't.
+- **The 15-minute hold.** An automatic reply waits 15 minutes before it goes. The review queue
+  at [`/admin/inbox-agent`](https://themultiverse.school/admin/inbox-agent) lists what's going
+  automatically, the numbers behind it, and each reply that's waiting, with a **Hold** button.
+  Hold moves it to Needs you, for you to answer yourself.
+- **Batch mode**, also on the review queue: **e** opens an email, **y** approves the reply as it
+  stands, **n** doesn't send it, **j**/**k** move, and **u** undoes. Each decision waits 10
+  seconds so you can undo it.
+
 ## What the answers mean
 
 On the Journey, each of five emails gets one answer:
