@@ -159,6 +159,8 @@ To change either list, ask the dev team. They live in the `program_class_lists` 
 
 If a page you used to reach from the old dashboard isn't here, tell the dev team. A check fails whenever an admin page has no button here, so it's a bug.
 
+**Which screens get used is recorded.** Since December 6, 2026, every time a staff or teacher account opens a staff-only screen, the server notes which screen (the page's pattern, like `/admin/student/<id>/crm`, never the actual address, ids or searches), who opened it and when. It's how we decide which screens to keep, merge or retire, so a screen nobody opens is a candidate to go. Staging and screenshot scripts aren't counted. See the totals in the **Admin pages** table at the bottom of [Tool analytics](https://themultiverse.school/admin/tool-analytics) (**Every screen → Reports & experiments**).
+
 ---
 
 ## Ops tab
