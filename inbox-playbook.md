@@ -263,6 +263,8 @@ If the purchase says **(no receipt available)**, post in the Teachers room.
 | They ask | Answer |
 |---|---|
 | How do I apply? | Send them to [themultiverse.school/forms/scholarship](https://themultiverse.school/forms/scholarship). Nobody is turned away for lack of money. |
+| I don't have a LinkedIn or GitHub | Both are required, and there's no way around it on the form. A free account on each is enough: ask them to make one and submit again. |
+| The form says it can't find my GitHub | The username in the link doesn't exist on GitHub. Ask them to copy the address from their own GitHub profile page (`https://github.com/their-username`). A LinkedIn link has to be a profile (`linkedin.com/in/...`), not a company or post. |
 | I got standups, not a class | That's normal. Standups are the usual first award. Say so warmly so it doesn't feel like a mistake. |
 | "No scholarship seats available" | They did the right thing by writing in. Post in the Teachers room. |
 | What happened to my application? | Look it up (below) and tell them its status. |

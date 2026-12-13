@@ -142,12 +142,22 @@ At [`/admin/financials/costs`](https://themultiverse.school/admin/financials/cos
 
 ### Reviewing applications
 
-Applications come in from the scholarship form. The queue has tabs:
+Applications come in from the [scholarship form](https://themultiverse.school/forms/scholarship). The queue has tabs:
 - **Pending** — new applications waiting for review
 - **Approved** — granted
 - **Declined** — rejected
 
 Search by name or email, filter by month.
+
+### LinkedIn, GitHub and the profile check
+
+Since December 2026 the form requires a **LinkedIn profile** and a **GitHub profile**, and asks *"On a scale of 1 to 10, how excited are you about using AI?"* (required). There's deliberately no "I don't have one" option.
+
+When someone submits, the site checks the links:
+- **Blocks the application:** a link that isn't a `linkedin.com/in/...` profile or a `github.com/<username>` profile, or a GitHub username that doesn't exist. The applicant sees what to fix and can resubmit.
+- **Doesn't block:** the names not matching. Nicknames, chosen names and blank GitHub names are common, so the site writes a note for you instead, for example *"LinkedIn slug agrees with the name; GitHub name "J. Doe" does NOT match"*, or *"GitHub could not be reached, so it was not checked"*. LinkedIn can't be opened without logging in, so its name is read from the profile address only.
+
+**Heads up:** the Scholarship Queue card doesn't show the LinkedIn link, the GitHub link, the AI answer or that note yet. They're saved with the application. Until the card shows them, ask in the dev room or use the DB Assistant to read them.
 
 ### What happens when you grant a scholarship
 
@@ -290,6 +300,12 @@ Students are guided to one track based on their goals (8 archetypes map to one t
 
 The FF admin page at [`/admin/drop-in-programs`](https://themultiverse.school/admin/drop-in-programs) manages the daily schedule, anchor Monday structure, and per-day curriculum.
 
+#### Show Day
+
+Each cohort ends with Show Day on its last Thursday, at [`/show-day`](https://themultiverse.school/show-day). Students sign up there with their release. Since December 2026 they pick **A** (the project is the product: people use it or pay for it, and it works without them) or **B** (the project is the proof of what they can do: people hire them, and can reach them), and everyone fills in the same fields: project name and version, links, what it is in one sentence, where to see it, what works, what doesn't yet, their ask and offer. The old three choices (project, portfolio piece, work in progress) are gone. Sign-ups made with them show no A/B tag until the student picks again.
+
+Admins and faculty see the **host view** on the same page: the timer, **Next**, reorder, skip, and settings (share, feedback, opener and close times, and when class ends). Feedback goes to the presenter and the hosts, never to the room. Hosts see who wrote each piece, even when the student hid their name from the presenter, so treat it as private. The Federation desk lists Show Day sign-ups with their A or B.
+
 ---
 
 ## Class Creation
@@ -321,7 +337,7 @@ Use the [Class Health](#class-health) page to verify everything's set up.
 
 ## Community Resource Submissions
 
-**Where**: [`/admin/community/submissions`](https://themultiverse.school/admin/community/submissions) (from the Community tab)
+**Where**: [`/admin/community-submissions`](https://themultiverse.school/admin/community-submissions) (from the Community tab)
 
 ### What you see
 
@@ -406,16 +422,6 @@ Status is either `ready` (all good) or `warnings` (something's missing).
 
 ---
 
-## Orientation Videos
-
-**Where**: [`/admin/orientation`](https://themultiverse.school/admin/orientation)
-
-Each learning path can have its own orientation video. Students see their path's video (or a general fallback) on their dashboard and at URLs like `/orientation/build-ai-systems`.
-
-Just paste a Loom video ID — changes take effect immediately, no deploy needed.
-
----
-
 ## Job Monitor
 
 **Where**: [`/admin/jobs`](https://themultiverse.school/admin/jobs) (from the Admin tab)
@@ -449,12 +455,11 @@ The job monitor tracks every background job in the system — the enrollment pip
 | See revenue this month | [`/admin/financials`](https://themultiverse.school/admin/financials) → top summary (MTD) |
 | Check if a class is ready to run | [`/admin/program-health`](https://themultiverse.school/admin/program-health) → check readiness status |
 | Merge duplicate accounts | [`/admin/students/merge`](https://themultiverse.school/admin/students/merge) → enter two IDs → preview → confirm |
-| Moderate a community resource | [`/admin/community/submissions`](https://themultiverse.school/admin/community/submissions) → accept/reject |
+| Moderate a community resource | [`/admin/community-submissions`](https://themultiverse.school/admin/community-submissions) → accept/reject |
 | Ask a data question | [`/admin/db-assistant`](https://themultiverse.school/admin/db-assistant) → type your question |
 | Remove a harmful student | [Student list](https://themultiverse.school/student_list) → find student → expel (with reason) |
 | Check scholarship attendance | [`/admin/scholarships`](https://themultiverse.school/admin/scholarships) → view student's attendance data |
 | Create a new class cohort | [`/admin/create_class`](https://themultiverse.school/admin/create_class) → repost from existing |
-| Set an orientation video | [`/admin/orientation`](https://themultiverse.school/admin/orientation) → paste Loom ID |
 | Check background jobs | [`/admin/jobs`](https://themultiverse.school/admin/jobs) → view run history and active jobs |
 
 ---

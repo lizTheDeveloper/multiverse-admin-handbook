@@ -119,6 +119,11 @@ When you add a new class or community space, you create a building for it. The b
 ### Lectures
 Faculty start lectures from inside buildings. The admin role lets you manage the lecture system settings, recordings, and transcription.
 
+Whoever hosts a class gets these. **Award…** and **Promote to TA** also work for any admin; the timer is the host's only.
+- **Class timer**: set a countdown with what it's for ("Pair up and build the parser") and an optional `https://` link, up to 240 minutes. Everyone who has been in that class's call sees it at the top of their screen wherever they go on campus, breakout rooms included, with a **Warp back to class** button. You can add 1 or 5 minutes or stop it. It survives you reloading and a deploy, and ends with the class.
+- **Award…**: in the person menu on a student's call tile (right-click or …), give them an award item.
+- **Promote to TA** / **Remove TA**: same menu, in a class call. The student gets a purple **TA** badge on their call tile and in chat for that class session only (not on the map nameplate). When the class ends, everyone still a TA gets a **Class TA** trophy, once per class session. The chat **TA** badge used to mean only agent TAs; it now also means a student promoted for the current class.
+
 ### Moderation
 Same principles as the [Facilitator Commitments](FACILITATOR_COMMITMENTS.md) and [Good Faith Bench](https://themultiverse.school/tools/good-faith-bench) — but inside the spatial world. Muting, handling reports, and if needed, using the school-side `is_expelled` to remove someone (which blocks them from both systems via shared SSO).
 
