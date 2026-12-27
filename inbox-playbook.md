@@ -349,6 +349,7 @@ If the list says **"No unresolved form submissions"**, their form saved fine. Lo
 2. **Open it and check before you promise.** Not every class has videos.
 3. Do **not** send people to `/recordings`. That page is empty.
 4. If the recording is missing, post in the Teachers room with the class name and date.
+5. If they can see the recording but it won't play ("This recording will not load right now"), ask them to try again in a few minutes. Meet class recordings now play from Multiverse Video, our own video host, and fall back to Google Drive for any that haven't been copied over yet. If it still won't play, post in the Teachers room with the class name and date. Don't open or download a pile of recordings from Drive to check them: Drive limits downloads per file, and running into that limit is what broke playback for students on December 23.
 
 **Reply F:**
 

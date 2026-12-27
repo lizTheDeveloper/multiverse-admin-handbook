@@ -53,6 +53,86 @@ There are 16+ AI-powered characters who roam the campus — visible in the left 
 
 Agents are powered by LLMs (Groq, Anthropic, OpenAI). They're not chatbots in a sidebar — they're characters walking around the world that students approach and talk to.
 
+Two of them now also work outside the world: Ori answers help questions in Matrix, and Byte can be asked from the school dashboard. Both are switched off or held back by default. Details below.
+
+### Ori's "show me"
+
+When a student tells Ori they can't find something on the campus screen (the mic, the camera, screen share, their class chat, the class call, a menu), Ori points at it instead of describing it. The control gets a ring around it and a small bubble from Ori with the steps, and two buttons: **Got it** and **Show me again**. This is on for everyone on campus; it has no switch.
+
+- **Ask Ori** is in the ☰ menu under **People**. A student sees it once they hold the Chat Room Keyring or have met Ori.
+- **If the thing is locked** for that student, the bubble says so and says how to get it ("Calendar menu: not unlocked yet", then who gives the key). Staff hold every key, so you'll never see this yourself.
+- **On a phone**, Ori switches to the right tab first, or says plainly when something isn't on phones (screen share, pop-out video, the quest list).
+- **You can send the same pointer as a link.** `https://campus.themultiverse.school/?guide=<id>` opens campus with that control pointed out. The ones you'll use most:
+
+| Student says | Link ends in |
+|---|---|
+| "They can't hear me" / "I can't hear anyone" | `?guide=call-settings` (pick microphone and speaker) |
+| "Where's the mute button?" | `?guide=mic` |
+| "I'm standing next to the teacher but I'm not in the class" | `?guide=join-class` |
+| "I wandered into another chat room, where's my class chat?" | `?guide=back-to-class` |
+| "My chat disappeared" | `?guide=chat-expand` |
+| "Where are my chat rooms?" | `?guide=channels` |
+| "Where's the map?" | `?guide=full-map` |
+| "Where are the recordings of calls I was in?" | `?guide=calendar` |
+
+The full list of ids is in the campus repo, `shared/src/guideTargets.ts`. When a button moves or is renamed, that file is the one place the words get fixed, so tell the dev team if Ori points at the wrong thing.
+
+### Ori in Matrix: the help desk (shadow by default)
+
+Ori can answer help questions in Matrix chat rooms and DMs: joining a class, recordings, finding chat rooms, audio and video, getting around campus, logging in, schedules. Ori stays silent on everything else. No small talk, no chiming in.
+
+**It starts in shadow.** In shadow mode Ori reads, drafts an answer, writes the draft to the campus server log, and posts nothing. Students see nothing. Don't tell students Ori will answer them in chat until someone has read the drafts and switched it to live.
+
+| Mode | What happens |
+|---|---|
+| `shadow` (the default, and what you get if nothing is set) | Drafts are logged, nothing is posted. Staff are still paged on a possible crisis. |
+| `live` | Ori replies in a thread under the question. |
+| `off` | Ori ignores Matrix and accepts no room invites. |
+
+The switch is a Redis key, `matrix_help:mode:<Ori's agent id>` (Ori is `a1b2c3d4-0005-4000-8000-000000000005`), set to `off`, `shadow` or `live`. If Redis can't be read, Ori behaves as `off`. Ask the dev team to change it.
+
+What to check while it's in shadow:
+- **The drafts.** Campus server log lines named `help_shadow_draft` carry the room, the kind of question, and for shared rooms the reply Ori would have sent. DM drafts log only their length. Student messages are never logged.
+- **The staff alerts room.** These arrive in shadow too: a possible crisis ("A person needs to reach out"), and questions Ori couldn't answer.
+
+How it behaves once live:
+- One reply per question, in a thread. Ori only says more if the person who asked follows up in that thread, up to 3 replies.
+- In a shared room Ori never uses the asker's name and only talks about the class that room belongs to. For their own links it asks them to DM. In a DM it gives their own class links, recordings and next session in their time zone.
+- Every link comes from the asker's own classes or a short fixed list (dashboard, classes, recordings, Matrix getting-started, campus, and the "show me" links above). Anything else the model writes is stripped before sending.
+- When Ori doesn't know, it says "I don't know this one, so I've flagged it for the staff team" and posts in the staff alerts room. That flag is yours to pick up.
+- **A message that looks like a crisis** never reaches the model. Live: Ori replies with the handbook crisis message. Live and shadow: staff are paged in the alerts room, at most once per person per room every 30 minutes.
+- Hourly caps: 8 replies per room, 20 messages read per sender.
+- Ori ignores other agents, edits, and anything older than 10 minutes.
+
+Which rooms: 51 rooms where people have asked for help were seeded, plus current class cohort rooms and public subject rooms. Ori is not in encrypted rooms and can't be. New class rooms are not joined automatically unless Redis `matrix_help:autojoin` is `"1"` (off by default); the dev team can run `syncHelpDeskRooms` by hand, which shows what it would join before it joins anything.
+
+### Ask Byte on the school dashboard (staff only for now)
+
+The school [dashboard](https://themultiverse.school/dashboard) has a box at the top: **Ask Byte for anything**. You type what you need ("Where's my class?", "What should I do next?", "Sign me up for…") and Byte answers with the link, or offers to do it.
+
+**Students don't see it yet.** By default the box shows only to admins and faculty. Don't point students at it until it's turned on for everyone.
+
+Three things have to be true before anyone sees the box. If you're an admin and it isn't there, one of these is the reason:
+
+| Switch | Where | Default |
+|---|---|---|
+| A shared key, `DASHBOARD_AGENT_INTERNAL_KEY`, set on both the school and campus | Coolify env | Unset: no box, and campus refuses every call |
+| Redis `dashboard_agent:enabled` = `"1"` | Campus Redis | Unset is off. This is the kill switch: anything but `"1"` hides the box for everyone, and a Redis outage counts as off |
+| `DASHBOARD_AGENT_CHAT_FOR_EVERYONE=1` | School env | Off: admins and faculty only |
+
+What Byte can do there:
+- **Find things.** Byte is told what's on that student's own dashboard (their path, today's schedule, their classes with join, materials, recordings and chat links, work waiting) and hands back the exact link. It isn't told their email or anything about billing beyond where the billing page is.
+- **Enroll them in a class**, only for a student with an active membership or a scholarship, and only after they click **Confirm**. The box says "Byte wants to: … Nothing happens until you choose." with **Confirm** and **Cancel**. An unanswered request expires after 10 minutes. Everyone else gets a suggestion instead. An enrollment made this way has no Stripe purchase behind it, same as [Manual Enrollment](OPERATIONS_GUIDE.md#manual-enrollment).
+- Nothing else. Byte on the dashboard can't use the other tools Byte has in the world, and doesn't give walking or keyboard directions, because the person isn't on campus.
+
+Good to know:
+- Byte remembers dashboard conversations in the world, and the other way round.
+- Limit: 30 messages per student per hour. Past that the box says "That's a lot of questions for one hour."
+- If campus is down the box says "Byte can't be reached right now. Everything on this page still works." The dashboard doesn't depend on campus.
+- Only Byte is offered. Emma and Bell are deliberately left out, because this path keeps recent turns in Redis as plain text.
+
+**The dashboard itself changed in the same release**, and this part is live for every student. It now reads top to bottom: **Your path** (with **Continue your path**, or **Choose your path** for someone who hasn't picked), **Today**, **Your classes** (each with **Join**, **Materials**, **Recordings** and **Chat**), then a folded **More** section holding upcoming classes, past classes and their recordings, membership, and account links. Nothing was removed. If a student says something vanished from their dashboard, it's under **More**. The path link used to show only to admins and teachers; every student with a path sees it now.
+
 ### Quests & Progression
 Agents assign quests with objectives: collect items, visit locations, talk to other agents, attend classes, complete exercises. Students earn skill badges and progress through the world.
 

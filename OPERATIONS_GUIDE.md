@@ -437,6 +437,33 @@ The job monitor tracks every background job in the system — the enrollment pip
 
 ---
 
+## Class Recordings on Multiverse Video
+
+Google Meet class recordings now play from **Multiverse Video**, our own video host (a PeerTube at `tube.multiversegames.ai`), as private videos. Google Drive is where Meet drops the file, and the fallback for anything not copied yet. Students use the same recordings pages as before and shouldn't notice, except that playback no longer breaks when Drive runs out of download quota.
+
+### What happens on its own
+
+- A new recording is picked up from Drive, then a job called `migrate_meet_recordings_to_video` copies it to Multiverse Video. It runs twice an hour and copies **one file per run**, so a backlog clears slowly on purpose. You'll see it on the [Job Monitor](#job-monitor).
+- Once the copy has finished processing, the player switches to it by itself. Until then the recording plays from Drive.
+- Access is still decided by the school: the same check as before (admin, course access, enrollment). A student who isn't allowed is refused, and no video link is ever made for them. Each link works for one video and expires after 8 hours. The videos are private on Multiverse Video: not listed, not searchable, no download button.
+- If Multiverse Video is down, players fall back to Drive.
+
+### What you might need to do
+
+- **"How far along is the copy?"** Ask the dev team to run the job with `--status`. It gives totals: how many recordings are ready, still processing, not started, waiting on Drive quota or failed, and how many Drive files are still shared by link.
+- **Stop the copying** (for example if it's loading the video server): the dev team sets `MIGRATE_COPY_ENABLED=0` on the job runner. The check that switches finished videos on keeps running.
+- **A copy failed.** It retries by itself: after 2 hours for most errors, after 24 hours if Drive refused for quota. After any Drive quota error the job copies nothing for 30 minutes.
+
+### Things to know
+
+- **Don't bulk-download recordings from Drive**, and don't run anything that samples them. Drive has a download quota per file. Using it up is what took student playback down on December 23, and it's why the job only copies one file at a time.
+- **Send students the recordings page, never a Drive link.** Every Meet recording in Drive was found shared as "anyone with the link". The job is built to remove that sharing from each file, but it can't yet: it needs one more permission that only Liz can grant in the Google Workspace admin console (the full Drive scope on the service account's domain-wide delegation). Until that's done the links stay open and the job logs "not authorized (drive scope)". Once it is done, old Drive links stop working for anyone who isn't named on the file, and nothing on the site depends on them.
+- The Drive originals are kept. Deleting them is Liz's call.
+
+Full detail: `docs/RECORDINGS_ON_MULTIVERSE_VIDEO.md` in the school repo.
+
+---
+
 ## Quick Reference: "How Do I..."
 
 | Task | Where to go |
